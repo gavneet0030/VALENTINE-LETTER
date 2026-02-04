@@ -1,0 +1,79 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url("heart-bg.jpg");
+    background-size: cover;
+    font-family: "Pixelify Sans", sans-serif;
+    overflow: hidden;
+}
+
+/* Envelope pulse animation */
+#envelope-container { text-align: center; cursor: pointer; }
+#envelope { width: 200px; animation: pulse 1.5s infinite; }
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Letter Window Styling */
+#letter-container {
+    display: none;
+    position: fixed;
+    inset: 0;
+    justify-content: center;
+    align-items: center;
+}
+
+.letter-window {
+    width: 90vw;
+    max-width: 850px;
+    height: 600px;
+    background-image: url("window.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 120px; /* Window image ke gap ke liye */
+    transform: scale(0.5) translateX(0);
+    opacity: 0;
+    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    overflow: visible;
+}
+
+/* Side Shift Jab Open Ho */
+.letter-window.open {
+    opacity: 1;
+    transform: scale(1) translateX(-250px) rotate(-2deg);
+}
+
+.cat { width: 200px; margin: 15px 0; }
+h1 { font-size: 28px; margin: 0; color: #333; }
+
+/* Buttons & Movement */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    position: relative;
+    min-height: 150px;
+    align-items: center;
+}
+
+.btn { width: 120px; cursor: pointer; user-select: none; }
+
+.yes-btn {
+    z-index: 1000;
+    transform-origin: center;
+    transition: transform 0.3s ease-out;
+}
+
+.no-btn {
+    transition: transform 0.2s ease, opacity 0.4s ease;
+}
+
+.final-text { font-size: 22px; color: #ff4d6d; font-weight: bold; }
